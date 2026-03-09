@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Medicine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Poppins',sans-serif;
+    background-image:url("{% static 'store/bg1.jpg' %}");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Form box */
+.form-container{
+    background:rgba(0,0,0,0.65);
+    padding:40px;
+    border-radius:15px;
+    width:350px;
+    color:white;
+    text-align:center;
+}
+
+/* Heading */
+h2{
+    margin-bottom:20px;
+}
+
+/* Inputs */
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background:#00d4ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00aacc;
+}
+
+/* Error message */
+.error{
+    color:red;
+    margin-bottom:10px;
+}
+
+/* Back link */
+a{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Add Medicine</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Medicine Name</label><br>
+<input type="text" name="name" required>
+
+<label>Stock</label><br>
+<input type="number" name="stock" required>
+
+<br><br>
+
+<button type="submit">Add Medicine</button>
+
+</form>
+
+<br>
+
+<a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

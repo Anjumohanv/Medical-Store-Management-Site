@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+
+            background-image: url("/static/images/medical_bg.jpg");
+            background-size: cover;
+            background-position: center;
+
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .signup-box{
+            background:white;
+            padding:40px;
+            width:350px;
+            border-radius:10px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#2c3e50;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:8px;
+            margin-bottom:15px;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#218838;
+        }
+
+        a{
+            display:block;
+            margin-top:15px;
+            text-decoration:none;
+            color:#3498db;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h2>Create Account</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Signup</button>
+
+</form>
+
+<a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

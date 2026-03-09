@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Medicines</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background-image:url("{% static 'store/bg1.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    font-family:'Poppins', sans-serif;
+    color:white;
+}
+
+/* MAIN BOX */
+.container{
+    width:650px;
+    margin:80px auto;
+    background: rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:15px;
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+}
+
+/* SEARCH */
+#searchInput{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+/* MEDICINE ROW */
+.medicine{
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    padding:10px 0;
+}
+
+/* BUTTON */
+a{
+    color:white;
+    text-decoration:none;
+    background:#0ea5e9;
+    padding:8px 15px;
+    border-radius:6px;
+}
+
+/* BOTTOM ROW */
+.bottom-bar{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>My Medicines 💊</h2>
+
+<input type="text" id="searchInput" placeholder="Search medicine...">
+
+<div id="medicineContainer">
+
+{% for medicine in page_obj %}
+
+<div class="medicine">
+
+<p><b>Name:</b> {{ medicine.name }}</p>
+<p><b>Stock:</b> {{ medicine.stock }}</p>
+<p><b>Added On:</b> {{ medicine.created_at }}</p>
+
+</div>
+
+{% empty %}
+
+<p>No medicines added yet.</p>
+
+{% endfor %}
+
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+
+<div>
+{% if page_obj.has_previous %}
+<a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+{% endif %}
+
+{% if page_obj.has_next %}
+<a href="?page={{ page_obj.next_page_number }}">Next</a>
+{% endif %}
+</div>
+
+<div>
+<a href="/">Back to Home</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function(){
+
+let query=this.value;
+
+fetch(`/search/?q=${query}`)
+
+.then(response=>response.json())
+
+.then(data=>{
+
+let container=document.getElementById("medicineContainer");
+
+container.innerHTML="";
+
+data.forEach(function(medicine){
+
+container.innerHTML+=`
+
+<div class="medicine">
+<p><b>Name:</b> ${medicine.name}</p>
+<p><b>Stock:</b> ${medicine.stock}</p>
+<p><b>Added On:</b> ${medicine.created_at}</p>
+</div>
+
+`;
+
+});
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
